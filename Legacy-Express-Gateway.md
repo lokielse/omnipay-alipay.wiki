@@ -1,0 +1,66 @@
+### Gateway (网关)
+
+```php
+/**
+ * @var AopWapGateway $gateway
+ */
+$gateway = Omnipay::create('Alipay_LegacyExpress');
+$gateway->setPartner('the_partner_id');
+$gateway->setKey('the_md5_sign_key'); 
+$gateway->setPrivateKey('the_rsa_sign_key');
+$gateway->setAlipayPublicKey('the_alipay_public_key');
+$gateway->setReturnUrl('https://www.example.com/return');
+$gateway->setNotifyUrl('https://www.example.com/notify');
+```
+
+
+### Purchase (购买)
+
+```php
+$request = $gateway->purchase([
+  'out_trade_no' => date('YmdHis').mt_rand(1000,9999),
+  'subject'      => 'test',
+  'total_fee'    => '0.01',
+]);
+
+/**
+ * @var LegacyExpressPurchaseResponse $response
+ */
+$response = $request->send();
+
+$response->getRedirectUrl();
+```
+
+
+### Return && Notify (同步、异步通知)
+
+```php
+$request = $gateway->completePurchase();
+$request->setParams(array_merge($_POST, $_GET)); //Don't use $_REQUEST for may contain $_COOKIE
+
+/**
+ * @var AopTradeAppPayResponse $response
+ */
+$response = $request->send();
+
+try {
+    $response = $request->send();
+    
+    if($response->isPaid()){
+        /**
+         * Payment is successful
+         */
+        die('success'); //The notify response should be 'success' only
+    }else{
+        /**
+         * Payment is not successful
+         */
+        die('fail'); //The notify response
+    }
+} catch (Exception $e) {
+    /**
+     * Payment is not successful
+     */
+    die('fail'); //The notify response
+}
+```
