@@ -10,6 +10,25 @@ $gateway->setPrivateKey('the_app_private_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
+
+### Purchase (创建收款二维码)
+
+```php
+$request = $gateway->purchase();
+$request->setBizContent([
+    'subject'      => 'test',
+    'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
+    'total_amount' => '0.01'
+]);
+
+/**
+ * @var AopTradeAppPayResponse $response
+ */
+$response = $request->send();
+
+$response->getOrderString();
+```
+
 ### Capture (扫码收款)
 
 ```php
