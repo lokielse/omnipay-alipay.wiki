@@ -7,6 +7,7 @@
 $gateway = Omnipay::create('Alipay_AopApp');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
+$gateway->setAlipayPublicKey('the_alipay_private_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
@@ -41,7 +42,7 @@ $request->setParams([
 ]);
 
 /**
- * @var AopTradeAppPayResponse $response
+ * @var AopCompletePurchaseResponse $response
  */
 try {
     $response = $request->send();
@@ -66,13 +67,11 @@ try {
 
 ```php
 $request = $gateway->completePurchase();
-$request->setParams($_POST);
+$request->setParams($_POST);//Optional
 
 /**
- * @var AopTradeAppPayResponse $response
+ * @var AopCompletePurchaseResponse $response
  */
-$response = $request->send();
-
 try {
     $response = $request->send();
     
