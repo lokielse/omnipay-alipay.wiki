@@ -1,4 +1,4 @@
-### Purchase (购买)
+### Gateway (网关)
 
 ```php
 /**
@@ -8,7 +8,11 @@ $gateway = Omnipay::create('Alipay_AopApp');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
+```
 
+### Purchase (购买)
+
+```php
 $request = $gateway->purchase();
 $request->setBizContent([
     'subject'      => 'test',
