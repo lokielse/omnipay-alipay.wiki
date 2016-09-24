@@ -1,4 +1,4 @@
-### Gateway Pamameters (网关)
+### Gateway (网关)
 
 ```php
 /**
@@ -7,6 +7,7 @@
 $gateway = Omnipay::create('Alipay_AopApp');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
+$gateway->setAlipayPublicKey('the_alipay_private_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
@@ -42,7 +43,7 @@ $request->setBizContent([
 ]);
 
 /**
- * @var AopTradePayResponse $response
+ * @var AopCompletePurchaseResponse $response
  */
 try {
     $response = $request->send();
@@ -70,7 +71,7 @@ $request = $gateway->completePurchase();
 $request->setParams($_POST); //Optional
 
 /**
- * @var AopTradeAppPayResponse $response
+ * @var AopCompletePurchaseResponse $response
  */
 try {
     $response = $request->send();
