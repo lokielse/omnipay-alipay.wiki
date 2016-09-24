@@ -49,14 +49,17 @@ try {
         /**
          * Payment is successful
          */
+        die('success'); //The response should be 'success' only
     }else{
         /**
          * Payment is not successful
          */
+        die('fail');
     }
 } catch (Exception $e) {
     /**
      * Payment is not successful
      */
+    die('fail');
 }
 ```
