@@ -1,0 +1,62 @@
+### Gateway Pamameters (网关)
+
+```php
+/**
+ * @var AopWapGateway $gateway
+ */
+$gateway = Omnipay::create('Alipay_AopWap');
+$gateway->setAppId('the_app_id');
+$gateway->setPrivateKey('the_app_private_key');
+$gateway->setNotifyUrl('https://www.example.com/notify');
+```
+
+
+### Purchase (购买)
+
+```php
+$request = $gateway->purchase();
+$request->setBizContent([
+    'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
+    'total_amount' => 0.01,
+    'subject'      => 'test',
+    'product_code' => 'QUICK_MSECURITY_PAY',
+]);
+
+/**
+ * @var AopTradeWapPayResponse $response
+ */
+$response = $request->send();
+
+$response->getRedirectUrl();
+```
+
+
+### Return && Notify (同步、异步通知)
+
+```php
+$request = $gateway->completePurchase();
+$request->setParams(array_merge($_POST, $_GET)); //Don't use $_REQUEST for may contain $_COOKIE
+
+/**
+ * @var AopTradeAppPayResponse $response
+ */
+$response = $request->send();
+
+try {
+    $response = $request->send();
+    
+    if($response->isPaid()){
+        /**
+         * Payment is successful
+         */
+    }else{
+        /**
+         * Payment is not successful
+         */
+    }
+} catch (Exception $e) {
+    /**
+     * Payment is not successful
+     */
+}
+```
