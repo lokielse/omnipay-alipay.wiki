@@ -1,4 +1,6 @@
 ### Gateway Pamameters (网关)
+
+```php
 /**
  * @var AopF2FGateway $gateway
  */
@@ -6,6 +8,7 @@ $gateway = Omnipay::create('Alipay_AopApp');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
+```
 
 ### Capture (扫码收款)
 
