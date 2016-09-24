@@ -80,7 +80,7 @@ try {
         /**
          * Payment is successful
          */
-        die('success'); //response should be 'success' only
+        die('success'); //The response should be 'success' only
     }else{
         /**
          * Payment is not successful
