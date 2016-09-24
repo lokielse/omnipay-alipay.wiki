@@ -43,8 +43,6 @@ $request->setParams([
 /**
  * @var AopTradeAppPayResponse $response
  */
-$response = $request->send();
-
 try {
     $response = $request->send();
     
@@ -82,14 +80,17 @@ try {
         /**
          * Payment is successful
          */
+        die('success'); //response should be 'success' only
     }else{
         /**
          * Payment is not successful
          */
+        die('fail');
     }
 } catch (Exception $e) {
     /**
      * Payment is not successful
      */
+    die('fail');
 }
 ```
