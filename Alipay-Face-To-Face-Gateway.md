@@ -67,13 +67,11 @@ try {
 
 ```php
 $request = $gateway->completePurchase();
-$request->setParams($_POST);
+$request->setParams($_POST); //Optional
 
 /**
  * @var AopTradeAppPayResponse $response
  */
-$response = $request->send();
-
 try {
     $response = $request->send();
     
