@@ -1,0 +1,72 @@
+### Gateway Pamameters (网关)
+/**
+ * @var AopF2FGateway $gateway
+ */
+$gateway = Omnipay::create('Alipay_AopApp');
+$gateway->setAppId('the_app_id');
+$gateway->setPrivateKey('the_app_private_key');
+$gateway->setNotifyUrl('https://www.example.com/notify');
+
+### Capture (扫码收款)
+
+```php
+$request = $gateway->purchase();
+$request->setBizContent([
+    'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
+    'scene'        => 'bar_code',
+    'auth_code'    => '288412621343841260',  //购买者手机上的付款二维码
+    'subject'      => 'test',
+    'total_amount' => '0.01',
+]);
+
+/**
+ * @var AopTradePayResponse $response
+ */
+try {
+    $response = $request->send();
+    
+    if($response->isPaid()){
+        /**
+         * Payment is successful
+         */
+    }else{
+        /**
+         * Payment is not successful
+         */
+    }
+} catch (Exception $e) {
+    /**
+     * Payment is not successful
+     */
+}
+```
+
+### Notify (异步通知)
+
+```php
+$request = $gateway->completePurchase();
+$request->setParams($_POST);
+
+/**
+ * @var AopTradeAppPayResponse $response
+ */
+$response = $request->send();
+
+try {
+    $response = $request->send();
+    
+    if($response->isPaid()){
+        /**
+         * Payment is successful
+         */
+    }else{
+        /**
+         * Payment is not successful
+         */
+    }
+} catch (Exception $e) {
+    /**
+     * Payment is not successful
+     */
+}
+```
