@@ -33,7 +33,7 @@ $response->getOrderString();
 ### Capture (扫码收款)
 
 ```php
-$request = $gateway->purchase();
+$request = $gateway->capture();
 $request->setBizContent([
     'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
     'scene'        => 'bar_code',
