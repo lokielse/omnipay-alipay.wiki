@@ -12,7 +12,7 @@ $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
 ### Purchase (购买)
-
+#### 服务端创建订单
 ```php
 $request = $gateway->purchase();
 $request->setBizContent([
@@ -28,6 +28,18 @@ $request->setBizContent([
 $response = $request->send();
 
 $response->getOrderString();
+```
+
+#### iOS 客户端
+```objective-c
+[[AlipaySDK defaultService] payOrder:orderString fromScheme:appScheme callback:^(NSDictionary *resultDic) {
+    NSLog(@"reslut = %@",resultDic);
+}];
+```
+#### Android 客户端
+```java
+PayTask alipay = new PayTask(PayDemoActivity.this);
+Map<String, String> result = alipay.payV2(orderString, true);
 ```
 
 
