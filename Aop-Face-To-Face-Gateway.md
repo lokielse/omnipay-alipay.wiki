@@ -26,8 +26,9 @@ $request->setBizContent([
  * @var AopTradePreCreateResponse $response
  */
 $response = $request->send();
-// 获取收款二维码图片地址
-$response->getQrCode();
+
+// 获取收款二维码内容
+$qrCodeContent = $response->getQrCode();
 ```
 
 ### Capture (扫码收款)
