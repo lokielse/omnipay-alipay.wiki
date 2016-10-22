@@ -27,7 +27,7 @@ $request->setBizContent([
  */
 $response = $request->send();
 
-$response->getOrderString();
+$orderString = $response->getOrderString();
 ```
 
 #### iOS 客户端
