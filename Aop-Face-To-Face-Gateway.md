@@ -4,7 +4,7 @@
 /**
  * @var AopF2FGateway $gateway
  */
-$gateway = Omnipay::create('Alipay_AopApp');
+$gateway = Omnipay::create('Alipay_AopF2F');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
 $gateway->setAlipayPublicKey('the_alipay_private_key');
@@ -23,11 +23,11 @@ $request->setBizContent([
 ]);
 
 /**
- * @var AopTradeAppPayResponse $response
+ * @var AopTradePreCreateResponse $response
  */
 $response = $request->send();
-
-$response->getOrderString();
+// 获取收款二维码图片地址
+$response->getQrCode();
 ```
 
 ### Capture (扫码收款)
