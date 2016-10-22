@@ -28,7 +28,9 @@ $request = $gateway->purchase([
  */
 $response = $request->send();
 
-$response->getRedirectUrl();
+$redirectUrl = $response->getRedirectUrl();
+//or 
+$response->redirect();
 ```
 
 
