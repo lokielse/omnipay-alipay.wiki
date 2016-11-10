@@ -2,7 +2,7 @@
 > 都可以，如果用路径需用绝对路径
 
 ## Q: 公钥/私钥的格式是什么？
-> 格式需如下: 
+> 公钥格式需如下: 
 
 ```
 -----BEGIN PUBLIC KEY-----
@@ -13,6 +13,7 @@ NG9zpgmLCUYuLkxpLQIDAQAB
 -----END PUBLIC KEY-----
 ```
 
+> 私钥格式需如下: 
 ```
 -----BEGIN RSA PRIVATE KEY-----
 MIICXwIBAAKBgQDjydSE0+XMEg4mtNbyplQNnWt+5lN5ADWExkx4+SPZ5z1woOsf
