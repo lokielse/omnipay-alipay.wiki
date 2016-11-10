@@ -32,3 +32,15 @@ n7XuEzyw5uPKSxgPD0SWxQJBAPAVCnMjT0YfwZOxoPuXnzo9sY/VYGLAAH0hRVgZ
 xy4tthyp+XumufBCyQ/XuXZ+q1qiIJ4IiR0fgHhz1ZmtqSw=
 -----END RSA PRIVATE KEY-----
 ```
+
+## Q: 公钥/私钥到底指的是什么？什么时候回用到？从哪里获取？
+
+> `omnipay-alipay`中使用到的公钥是支付宝公钥，私钥是应用私钥
+
+> **支付宝公钥**在同步异步通知中会使用到，它能验证请求的签名是否是支付宝的私钥所签名。（支付宝公钥需要在支付宝开放平台中获取）
+
+> **应用私钥在**创建订单时会使用到，需要它计算出签名供支付宝验证（应用公钥需要在支付宝开放平台中填写）
+
+## Q: AES密钥是什么？
+
+> 支付宝开放平台中有一个AES密钥，它用于某些接口的数据加密解密。目前`omnipay-alipay`使用到的接口不需要此密钥。
