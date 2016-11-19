@@ -14,8 +14,7 @@ $gateway->setNotifyUrl('https://www.example.com/notify');
 ### Purchase (购买)
 
 ```php
-$request = $gateway->purchase();
-$request->setBizContent([
+$request = $gateway->purchase([
     'subject'      => 'test',
     'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
     'total_fee' => '0.01',
