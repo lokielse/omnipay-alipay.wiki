@@ -5,10 +5,9 @@
  * @var AopWapGateway $gateway
  */
 $gateway = Omnipay::create('Alipay_LegacyExpress');
+$gateway->setSellerEmail('the_seller_email');
 $gateway->setPartner('the_partner_id');
 $gateway->setKey('the_md5_sign_key'); 
-$gateway->setPrivateKey('the_rsa_sign_key');
-$gateway->setAlipayPublicKey('the_alipay_public_key');
 $gateway->setReturnUrl('https://www.example.com/return');
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
