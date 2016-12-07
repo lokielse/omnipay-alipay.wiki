@@ -38,8 +38,11 @@ $response->redirect();
 ### Return && Notify (同步、异步通知)
 
 ```php
-$request = $gateway->completePurchase();
-$request->setParams(array_merge($_POST, $_GET)); //Don't use $_REQUEST for may contain $_COOKIE
+$options = array_merge($_POST, $_GET);
+//Don't use $_REQUEST for may contain $_COOKIE
+
+$request = $gateway->completePurchase($options);
+
 
 /**
  * @var AopTradeAppPayResponse $response
