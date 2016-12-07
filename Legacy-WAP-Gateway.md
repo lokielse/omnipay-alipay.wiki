@@ -7,6 +7,7 @@
 $gateway = Omnipay::create('Alipay_LegacyWap');
 $gateway->setPartner('the_partner_id');
 $gateway->setKey('the_md5_sign_key'); 
+$gateway->setSellerId( $this->partner);
 $gateway->setPrivateKey('the_rsa_sign_key');
 $gateway->setAlipayPublicKey('the_alipay_public_key');
 $gateway->setReturnUrl('https://www.example.com/return');
