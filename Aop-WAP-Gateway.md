@@ -7,7 +7,7 @@
 $gateway = Omnipay::create('Alipay_AopWap');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
-$gateway->setAlipayPublicKey('the_alipay_private_key');
+$gateway->setAlipayPublicKey('the_alipay_public_key');
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
