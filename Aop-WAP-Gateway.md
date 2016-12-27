@@ -20,7 +20,7 @@ $request->setBizContent([
     'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
     'total_amount' => 0.01,
     'subject'      => 'test',
-    'product_code' => 'QUICK_MSECURITY_PAY',
+    'product_code' => 'QUICK_WAP_PAY',
 ]);
 
 /**
