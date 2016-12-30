@@ -55,4 +55,6 @@ xy4tthyp+XumufBCyQ/XuXZ+q1qiIJ4IiR0fgHhz1ZmtqSw=
 
 ## Q: APP端调用支付ALI40247 
 
-> 这个错误代码意味着签名错误、密钥错误、没有相应权限，但是如果这几项都没有问题，为何还是会报这个错误？如果你使用了`passback_params`参数，请务必单独对其值进行`urlencode`
+> 这个错误代码意味着签名错误、密钥错误、没有相应权限。
+
+> 但是如果这几项都没有问题，为何还是会报这个错误？如果你使用了`passback_params`参数，请务必单独对其值进行`urlencode`
