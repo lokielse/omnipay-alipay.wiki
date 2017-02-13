@@ -1,7 +1,6 @@
 ### Gateway (网关)
 
 ```php
-
 /** @var \Omnipay\Alipay\AopF2FGateway $gateway */
 $gateway = Omnipay::create('Alipay_AopF2F');
 $gateway->setAppId('the_app_id');
@@ -21,9 +20,7 @@ $request->setBizContent([
     'total_amount' => '0.01'
 ]);
 
-/**
- * @var AopTradePreCreateResponse $response
- */
+/** @var \Omnipay\Alipay\AopTradePreCreateResponse $response */
 $response = $request->send();
 
 // 获取收款二维码内容
@@ -42,9 +39,7 @@ $request->setBizContent([
     'total_amount' => '0.01',
 ]);
 
-/**
- * @var AopCompletePurchaseResponse $response
- */
+/** @var \Omnipay\Alipay\AopCompletePurchaseResponse $response */
 try {
     $response = $request->send();
     
