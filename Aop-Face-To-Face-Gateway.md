@@ -1,9 +1,8 @@
 ### Gateway (网关)
 
 ```php
-/**
- * @var AopF2FGateway $gateway
- */
+
+/** @var \Omnipay\Alipay\AopF2FGateway $gateway */
 $gateway = Omnipay::create('Alipay_AopF2F');
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('path/to/the_app_private_key');
