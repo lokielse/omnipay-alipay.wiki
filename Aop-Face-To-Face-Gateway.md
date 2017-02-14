@@ -17,7 +17,7 @@ $request = $gateway->purchase();
 $request->setBizContent([
     'subject'      => 'test',
     'out_trade_no' => date('YmdHis') . mt_rand(1000, 9999),
-    'total_amount' => '0.01'
+    'total_amount' => 0.01
 ]);
 
 /** @var \Omnipay\Alipay\AopTradePreCreateResponse $response */
