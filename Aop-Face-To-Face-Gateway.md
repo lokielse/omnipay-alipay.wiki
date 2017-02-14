@@ -65,10 +65,9 @@ try {
 $request = $gateway->completePurchase();
 $request->setParams($_POST); //Optional
 
-/**
- * @var AopCompletePurchaseResponse $response
- */
+
 try {
+    /** @var \Omnipay\Alipay\Responses\AopCompletePurchaseResponse $response */
     $response = $request->send();
     
     if($response->isPaid()){
