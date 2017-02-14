@@ -36,7 +36,7 @@ $request->setBizContent([
     'scene'        => 'bar_code',
     'auth_code'    => '288412621343841260',  //购买者手机上的付款二维码
     'subject'      => 'test',
-    'total_amount' => '0.01',
+    'total_amount' => 0.01,
 ]);
 
 /** @var \Omnipay\Alipay\AopCompletePurchaseResponse $response */
