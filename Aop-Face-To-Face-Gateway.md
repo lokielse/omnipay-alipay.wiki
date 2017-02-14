@@ -20,7 +20,7 @@ $request->setBizContent([
     'total_amount' => 0.01
 ]);
 
-/** @var \Omnipay\Alipay\AopTradePreCreateResponse $response */
+/** @var \Omnipay\Alipay\Responses\AopTradePreCreateResponse $response */
 $response = $request->send();
 
 // 获取收款二维码内容
@@ -39,7 +39,7 @@ $request->setBizContent([
     'total_amount' => 0.01,
 ]);
 
-/** @var \Omnipay\Alipay\AopCompletePurchaseResponse $response */
+/** @var \Omnipay\Alipay\Responses\AopCompletePurchaseResponse $response */
 try {
     $response = $request->send();
     
