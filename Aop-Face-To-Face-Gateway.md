@@ -88,3 +88,16 @@ try {
     die('fail');
 }
 ```
+
+### 退款 
+```php
+/** @var \Omnipay\Alipay\Requests\AopTradeRefundRequest $request */
+    $request = $gateway->refund();
+
+    $request->setBizContent([
+      'out_trade_no' => 'The existing Order ID',
+      'trade_no' => 'The Transaction ID received in the previous request',
+      'refund_amount' => 18.4,
+      'out_request_no' => date('YmdHis') . mt_rand(1000, 9999)
+    ]);
+```
