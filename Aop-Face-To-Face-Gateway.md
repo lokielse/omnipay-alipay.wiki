@@ -89,7 +89,7 @@ try {
 }
 ```
 
-### 退款 
+### Refund (退款) 
 ```php
 /** @var \Omnipay\Alipay\Requests\AopTradeRefundRequest $request */
     $request = $gateway->refund();
