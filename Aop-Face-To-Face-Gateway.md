@@ -4,8 +4,8 @@
 /** @var \Omnipay\Alipay\AopF2FGateway $gateway */
 $gateway = Omnipay::create('Alipay_AopF2F');
 $gateway->setAppId('the_app_id');
-$gateway->setPrivateKey('path/to/the_app_private_key');
-$gateway->setAlipayPublicKey('path/to/the_alipay_public_key');
+$gateway->setPrivateKey('path/to/the_app_private_key'); // 可以是路径，也可以是密钥内容
+$gateway->setAlipayPublicKey('path/to/the_alipay_public_key'); // 可以是路径，也可以是密钥内容
 $gateway->setNotifyUrl('https://www.example.com/notify');
 ```
 
