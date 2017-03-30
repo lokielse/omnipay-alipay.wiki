@@ -2,7 +2,7 @@
 
 ```php
 /**
- * @var AopWapGateway $gateway
+ * @var LegacyExpressGateway $gateway
  */
 $gateway = Omnipay::create('Alipay_LegacyExpress');
 $gateway->setSellerEmail('the_seller_email');
