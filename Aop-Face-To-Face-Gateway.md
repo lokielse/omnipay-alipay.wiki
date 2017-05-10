@@ -3,6 +3,7 @@
 ```php
 /** @var \Omnipay\Alipay\AopF2FGateway $gateway */
 $gateway = Omnipay::create('Alipay_AopF2F');
+$gateway->setSignType('RSA2'); //RSA/RSA2
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('path/to/the_app_private_key'); // 可以是路径，也可以是密钥内容
 $gateway->setAlipayPublicKey('path/to/the_alipay_public_key'); // 可以是路径，也可以是密钥内容
