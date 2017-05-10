@@ -5,6 +5,7 @@
  * @var AopAppGateway $gateway
  */
 $gateway = Omnipay::create('Alipay_AopApp');
+$gateway->setSignType('RSA2'); //RSA/RSA2
 $gateway->setAppId('the_app_id');
 $gateway->setPrivateKey('the_app_private_key');
 $gateway->setAlipayPublicKey('the_alipay_public_key');
