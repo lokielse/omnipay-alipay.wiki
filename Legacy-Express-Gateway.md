@@ -38,10 +38,8 @@ $response->redirect();
 ### Return && Notify (同步、异步通知)
 
 ```php
-$options = array_merge($_POST, $_GET);
-//Don't use $_REQUEST for may contain $_COOKIE
-
-$request = $gateway->completePurchase($options);
+$request = $gateway->completePurchase();
+$request->setParams($_REQUEST);
 
 
 /**
