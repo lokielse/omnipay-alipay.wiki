@@ -22,7 +22,7 @@ $request = $gateway->purchase([
   'out_trade_no' => date('YmdHis').mt_rand(1000,9999),
   'subject'      => 'test',
   'total_fee'    => '0.01',
-  'app_pay'    => 'Y',
+  'app_pay'      => 'Y',
 ]);
 
 /**
