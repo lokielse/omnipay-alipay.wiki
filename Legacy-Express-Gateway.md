@@ -41,13 +41,10 @@ $response->redirect();
 $request = $gateway->completePurchase();
 $request->setParams($_REQUEST);
 
-
-/**
- * @var AopTradeAppPayResponse $response
- */
-$response = $request->send();
-
 try {
+    /**
+     * @var AopTradeAppPayResponse $response
+     */
     $response = $request->send();
     
     if($response->isPaid()){
