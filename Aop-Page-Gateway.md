@@ -26,7 +26,7 @@ $request->setBizContent([
 ]);
 
 /**
- * @var AopCompletePurchaseResponse $response
+ * @var AopTradePagePayResponse $response
  */
 $response = $request->send();
 
