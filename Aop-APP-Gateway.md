@@ -80,14 +80,12 @@ try {
 
 ```php
 try {
-    $request = $gateway->completePurchase()->setParams($_POST);
+    /** @var AopCompletePurchaseResponse $response */
+    $response = $gateway->completePurchase()->setParams($_POST)->send();
 } catch (InvalidRequestException $e) {
     /** Payment is not successful */
     die('fail');
 }
-
-/** @var AopCompletePurchaseResponse $response */
-$response = $request->send();
 
 if ($response->isPaid()) {
     /** Payment is successful */
@@ -102,14 +100,12 @@ if ($response->isPaid()) {
 
 ```php
 try {
-    $request = $gateway->completeRefund()->setParams($_POST);
+    /** @var AopCompleteRefundResponse $response */
+    $response = $gateway->completeRefund()->setParams($_POST)->send();
 } catch (InvalidRequestException $e) {
     /** Refund is not successful */
     die('fail');
 }
-
-/** @var AopCompleteRefundResponse $response */
-$response = $request->send();
 
 if ($response->isRefunded()) {
     /** Refund is successful */
