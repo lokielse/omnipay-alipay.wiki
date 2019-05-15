@@ -76,33 +76,46 @@ try {
 }
 ```
 
-### Notify (异步通知)
+### Notify (支付异步通知)
 
 ```php
-$request = $gateway->completePurchase();
-$request->setParams($_POST);//Optional
-
-/**
- * @var AopCompletePurchaseResponse $response
- */
 try {
-    $response = $request->send();
-    
-    if($response->isPaid()){
-        /**
-         * Payment is successful
-         */
-        die('success'); //The response should be 'success' only
-    }else{
-        /**
-         * Payment is not successful
-         */
-        die('fail');
-    }
-} catch (Exception $e) {
-    /**
-     * Payment is not successful
-     */
+    $request = $gateway->completePurchase()->setParams($_POST);
+} catch (InvalidRequestException $e) {
+    /** Payment is not successful */
+    die('fail');
+}
+
+/** @var AopCompletePurchaseResponse $response */
+$response = $request->send();
+
+if ($response->isPaid()) {
+    /** Payment is successful */
+    die('success'); //The response should be 'success' only
+} else {
+    /** Payment is not successful */
+    die('fail');
+}
+```
+
+### Refund notify (退款异步通知)
+
+```php
+try {
+    $request = $gateway->completeRefund()->setParams($_POST);
+} catch (InvalidRequestException $e) {
+    /** Refund is not successful */
+    die('fail');
+}
+
+/** @var AopCompleteRefundResponse $response */
+$response = $request->send();
+
+if ($response->isRefunded()) {
+    /** Refund is successful */
+    die('success'); //The response should be 'success' only
+} else {
+    /** Refund is not successful */
     die('fail');
 }
 ```
